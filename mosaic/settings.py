@@ -33,7 +33,7 @@ MIDDLEWARE = [
     'core.middleware.UpdateLastSeenMiddleware',
 ]
 
-ROOT_URLCONF = 'mosaic_project.urls'
+ROOT_URLCONF = 'mosaic.urls'
 
 TEMPLATES = [
     {
@@ -52,7 +52,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'mosaic_project.wsgi.application'
+WSGI_APPLICATION = 'mosaic.wsgi.application'
 
 DATABASES = {
     'default': {
