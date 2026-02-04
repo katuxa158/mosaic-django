@@ -4,9 +4,10 @@
 
 {% block content %}
 <div class="text-center mb-4">
-    <h2 class="text-white">
+    <h2>
         <i class="bi bi-search"></i> Результаты поиска: "{{ query }}"
     </h2>
+    <p class="text-muted">Поиск по заголовку и описанию постов</p>
 </div>
 
 {% if posts %}
@@ -17,15 +18,15 @@
                     <img src="{{ post.image.url }}" class="post-image" alt="{{ post.title }}">
                 </a>
                 <div class="card-body">
-                    <h5 class="card-title">{{ post.title|truncatewords:5 }}</h5>
-                    <p class="card-text text-muted small">
-                        <a href="{% url 'user_profile' post.author.username %}" class="text-decoration-none">
+                    <h6 class="card-title mb-2">{{ post.title|truncatewords:5 }}</h6>
+                    <p class="card-text text-muted small mb-2">
+                        <a href="{% url 'user_profile' post.author.username %}" class="text-decoration-none text-dark">
                             @{{ post.author.username }}
                         </a>
                     </p>
                     <div class="d-flex justify-content-between align-items-center">
                         <small class="text-muted">
-                            <i class="bi bi-heart-fill text-danger"></i> {{ post.total_likes }}
+                            <i class="bi bi-heart-fill"></i> {{ post.total_likes }}
                         </small>
                         <small class="text-muted">{{ post.created_at|date:"d.m.Y" }}</small>
                     </div>
@@ -34,10 +35,10 @@
         {% endfor %}
     </div>
 {% else %}
-    <div class="text-center text-white">
-        <i class="bi bi-search display-1"></i>
-        <p class="lead">По запросу "{{ query }}" ничего не найдено</p>
-        <a href="{% url 'home' %}" class="btn btn-outline-light">
+    <div class="text-center">
+        <i class="bi bi-search display-1 text-muted"></i>
+        <p class="lead text-muted">По запросу "{{ query }}" ничего не найдено</p>
+        <a href="{% url 'home' %}" class="btn btn-outline-primary">
             <i class="bi bi-arrow-left"></i> Вернуться на главную
         </a>
     </div>
