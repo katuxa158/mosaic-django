@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Поиск пользователей - Mosaic{% endblock %}
+
+{% block content %}
+<div class="text-center mb-4">
+    <h2 class="text-white">
+        <i class="bi bi-people-fill"></i> Результаты поиска: "{{ query }}"
+    </h2>
+</div>
+
+{% if users %}
+    <div class="row">
+        {% for user_item in users %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        {% if user_item.profile_image %}
+                            <img src="{{ user_item.profile_image.url }}" alt="{{ user_item.username }}" class="profile-image-large mb-3">
+                        {% else %}
+                            <i class="bi bi-person-circle display-1 text-primary mb-3"></i>
+                        {% endif %}
+                        
+                        <h5 class="card-title">{{ user_item.name|default:user_item.username }}</h5>
+                        <p class="text-muted">@{{ user_item.username }}</p>
+                        
+                        {% if user_item.role %}
+                            <span class="badge bg-primary mb-2">{{ user_item.role }}</span>
+                        {% endif %}
+                        
+                        <p class="{% if user_item.status == 'online' %}status-online{% else %}status-offline{% endif %}">
+                            <i class="bi bi-circle-fill"></i> {{ user_item.get_status_display }}
+                        </p>
+                        
+                        <p class="text-muted small">Постов: {{ user_item.posts_count }}</p>
+                        
+                        <a href="{% url 'user_profile' user_item.username %}" class="btn btn-primary">
+                            <i class="bi bi-eye-fill"></i> Просмотр профиля
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center text-white">
+        <i class="bi bi-search display-1"></i>
+        <p class="lead">По запросу "{{ query }}" пользователи не найдены</p>
+        <a href="{% url 'home' %}" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left"></i> Вернуться на главную
+        </a>
+    </div>
+{% endif %}
+{% endblock %}
