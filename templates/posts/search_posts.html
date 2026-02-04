@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Поиск постов - Mosaic{% endblock %}
+
+{% block content %}
+<div class="text-center mb-4">
+    <h2 class="text-white">
+        <i class="bi bi-search"></i> Результаты поиска: "{{ query }}"
+    </h2>
+</div>
+
+{% if posts %}
+    <div class="grid-container">
+        {% for post in posts %}
+            <div class="card">
+                <a href="{% url 'post_detail' post.pk %}">
+                    <img src="{{ post.image.url }}" class="post-image" alt="{{ post.title }}">
+                </a>
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title|truncatewords:5 }}</h5>
+                    <p class="card-text text-muted small">
+                        <a href="{% url 'user_profile' post.author.username %}" class="text-decoration-none">
+                            @{{ post.author.username }}
+                        </a>
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-heart-fill text-danger"></i> {{ post.total_likes }}
+                        </small>
+                        <small class="text-muted">{{ post.created_at|date:"d.m.Y" }}</small>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center text-white">
+        <i class="bi bi-search display-1"></i>
+        <p class="lead">По запросу "{{ query }}" ничего не найдено</p>
+        <a href="{% url 'home' %}" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left"></i> Вернуться на главную
+        </a>
+    </div>
+{% endif %}
+{% endblock %}
