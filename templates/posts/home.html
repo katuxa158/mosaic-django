@@ -3,13 +3,6 @@
 {% block title %}Главная - Mosaic{% endblock %}
 
 {% block content %}
-<div class="text-center mb-4">
-    <h1 class="display-4 fw-bold">
-        <i class="bi bi-grid-3x3-gap-fill"></i> Mosaic
-    </h1>
-    <p class="lead text-muted">Делитесь своими моментами</p>
-</div>
-
 {% if posts %}
     <div class="grid-container">
         {% for post in posts %}
